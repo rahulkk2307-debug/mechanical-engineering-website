@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mechanical Engineering Tools & Portfolio</title>
+    <meta name="description" content="A comprehensive dark-themed dashboard for mechanical engineering calculations, conversions, and portfolio showcase.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Chart.js for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-gear fa-spin-pulse" style="--fa-animation-duration: 3s;"></i>
+                <h2>MECH<span>ENG</span></h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</li>
+                <li data-target="calculators"><i class="fa-solid fa-calculator"></i> Calculators</li>
+                <li data-target="converters"><i class="fa-solid fa-scale-balanced"></i> Converters</li>
+                <li data-target="portfolio"><i class="fa-solid fa-cubes"></i> Portfolio & CAD</li>
+                <li data-target="formulas"><i class="fa-solid fa-book-open"></i> Notes & Formulas</li>
+            </ul>
+            <div class="user-profile">
+                <div class="avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+                <div class="user-info">
+                    <span class="name">Engineer Profile</span>
+                    <span class="role">System Administrator</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search tools, formulas...">
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn"><i class="fa-solid fa-bell"></i></button>
+                    <button class="icon-btn"><i class="fa-solid fa-envelope"></i></button>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view-section active">
+                <h1 class="page-title">Performance Dashboard</h1>
+                <div class="dashboard-grid">
+                    <!-- Status Cards -->
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-tachometer-alt"></i></div>
+                        <div class="stat-details">
+                            <h3>Max RPM</h3>
+                            <p class="stat-value">12,500 <span class="unit">rev/min</span></p>
+                            <p class="stat-trend positive"><i class="fa-solid fa-arrow-up"></i> 5% vs last sim</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-wrench"></i></div>
+                        <div class="stat-details">
+                            <h3>Peak Torque</h3>
+                            <p class="stat-value">450 <span class="unit">Nm</span></p>
+                            <p class="stat-trend positive"><i class="fa-solid fa-arrow-up"></i> 2% vs last sim</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-compress-arrows-alt"></i></div>
+                        <div class="stat-details">
+                            <h3>Max Pressure</h3>
+                            <p class="stat-value">12.5 <span class="unit">MPa</span></p>
+                            <p class="stat-trend negative"><i class="fa-solid fa-arrow-down"></i> 1% vs last sim</p>
+                        </div>
+                    </div>
+
+                    <!-- Charts Area -->
+                    <div class="chart-container large">
+                        <h3>Torque vs. RPM Curve</h3>
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                    <div class="chart-container small">
+                        <h3>Stress Distribution</h3>
+                        <canvas id="stressChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Calculators View -->
+            <section id="calculators" class="view-section">
+                <h1 class="page-title">Engineering Calculators</h1>
+                <div class="tool-grid">
+                    <!-- Torque Calc -->
+                    <div class="tool-card">
+                        <h3><i class="fa-solid fa-wrench"></i> Torque Calculator</h3>
+                        <div class="input-group">
+                            <label>Force (Newtons)</label>
+                            <input type="number" id="calc-force" placeholder="e.g. 500">
+                            <span class="error-text"></span>
+                        </div>
+                        <div class="input-group">
+                            <label>Distance/Radius (Meters)</label>
+                            <input type="number" id="calc-distance" placeholder="e.g. 0.5">
+                            <span class="error-text"></span>
+                        </div>
+                        <div class="result-box" id="res-torque">Result: --</div>
+                    </div>
+
+                    <!-- Gear Ratio Calc -->
+                    <div class="tool-card">
+                        <h3><i class="fa-solid fa-cogs"></i> Gear Ratio</h3>
+                        <div class="input-group">
+                            <label>Driving Gear Teeth (T1)</label>
+                            <input type="number" id="calc-t1" placeholder="e.g. 20">
+                            <span class="error-text"></span>
+                        </div>
+                        <div class="input-group">
+                            <label>Driven Gear Teeth (T2)</label>
+                            <input type="number" id="calc-t2" placeholder="e.g. 60">
+                            <span class="error-text"></span>
+                        </div>
+                        <div class="result-box" id="res-gear">Ratio: --</div>
+                    </div>
+                    
+                    <!-- RPM Calc -->
+                    <div class="tool-card">
+                        <h3><i class="fa-solid fa-rotate"></i> RPM Calculator</h3>
+                        <p class="tool-desc">Calculate RPM from Cutting Speed (m/min) and Diameter (mm).</p>
+                        <div class="input-group">
+                            <label>Cutting Speed V (m/min)</label>
+                            <input type="number" id="calc-v" placeholder="e.g. 120">
+                            <span class="error-text"></span>
+                        </div>
+                        <div class="input-group">
+                            <label>Diameter D (mm)</label>
+                            <input type="number" id="calc-d" placeholder="e.g. 50">
+                            <span class="error-text"></span>
+                        </div>
+                        <div class="result-box" id="res-rpm">Result: --</div>
+                    </div>
+
+                    <!-- Pressure Calc -->
+                    <div class="tool-card">
+                        <h3><i class="fa-solid fa-compress"></i> Pressure</h3>
+                        <div class="input-group">
+                            <label>Force (Newtons)</label>
+                            <input type="number" id="calc-p-force" placeholder="e.g. 1000">
+                            <span class="error-text"></span>
+                        </div>
+                        <div class="input-group">
+                            <label>Area (m²)</label>
+                            <input type="number" id="calc-p-area" placeholder="e.g. 0.05">
+                            <span class="error-text"></span>
+                        </div>
+                        <div class="result-box" id="res-pressure">Result: --</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Converters View -->
+            <section id="converters" class="view-section">
+                <h1 class="page-title">Unit Converters</h1>
+                <div class="tool-grid">
+                    <!-- Length Converter -->
+                    <div class="tool-card converter">
+                        <h3>Length Conversion</h3>
+                        <div class="converter-row">
+                            <input type="number" id="conv-mm" oninput="convertLength('mm')" placeholder="mm">
+                            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                            <input type="number" id="conv-in" oninput="convertLength('in')" placeholder="inch">
+                        </div>
+                    </div>
+                    
+                    <!-- Mass Converter -->
+                    <div class="tool-card converter">
+                        <h3>Mass Conversion</h3>
+                        <div class="converter-row">
+                            <input type="number" id="conv-kg" oninput="convertMass('kg')" placeholder="kg">
+                            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                            <input type="number" id="conv-lbs" oninput="convertMass('lbs')" placeholder="lbs">
+                        </div>
+                    </div>
+
+                    <!-- Force Converter -->
+                    <div class="tool-card converter">
+                        <h3>Force Conversion</h3>
+                        <div class="converter-row">
+                            <input type="number" id="conv-n" oninput="convertForce('n')" placeholder="Newton">
+                            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                            <input type="number" id="conv-kgf" oninput="convertForce('kgf')" placeholder="kgf">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Portfolio View -->
+            <section id="portfolio" class="view-section">
+                <h1 class="page-title">Design Showcase & CAD Files</h1>
+                <div class="portfolio-grid">
+                    <div class="portfolio-item">
+                        <div class="item-img-container">
+                            <img src="images/cad_engine_model_1776956230787.png" alt="V8 Engine Block">
+                            <div class="overlay">
+                                <button class="dl-btn"><i class="fa-solid fa-download"></i> STL</button>
+                                <button class="dl-btn"><i class="fa-solid fa-download"></i> STEP</button>
+                            </div>
+                        </div>
+                        <div class="item-info">
+                            <h3>High-Perf Engine Block</h3>
+                            <p>Optimized for thermal dissipation.</p>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <div class="item-img-container">
+                            <img src="images/car_suspension_part_1776956248654.png" alt="Coilover Shock Absorber">
+                            <div class="overlay">
+                                <button class="dl-btn"><i class="fa-solid fa-download"></i> STL</button>
+                                <button class="dl-btn"><i class="fa-solid fa-download"></i> STEP</button>
+                            </div>
+                        </div>
+                        <div class="item-info">
+                            <h3>Coilover Assembly</h3>
+                            <p>Adjustable damping and preload.</p>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <div class="item-img-container">
+                            <img src="images/gear_assembly_model_1776956264952.png" alt="Planetary Gear">
+                            <div class="overlay">
+                                <button class="dl-btn"><i class="fa-solid fa-download"></i> STL</button>
+                                <button class="dl-btn"><i class="fa-solid fa-download"></i> STEP</button>
+                            </div>
+                        </div>
+                        <div class="item-info">
+                            <h3>Planetary Gear Set</h3>
+                            <p>Compact high-torque transmission.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Formulas View -->
+            <section id="formulas" class="view-section">
+                <h1 class="page-title">Quick Reference: Notes & Formulas</h1>
+                <div class="formulas-container">
+                    <div class="formula-card">
+                        <h3>Torque (\(\tau\))</h3>
+                        <p class="equation">\(\tau = r \times F \times \sin(\theta)\)</p>
+                        <p class="desc">r = radius, F = force, \(\theta\) = angle</p>
+                    </div>
+                    <div class="formula-card">
+                        <h3>Power (Rotational)</h3>
+                        <p class="equation">\(P = \tau \times \omega\)</p>
+                        <p class="desc">\(\tau\) = torque, \(\omega\) = angular velocity</p>
+                    </div>
+                    <div class="formula-card">
+                        <h3>Stress (\(\sigma\))</h3>
+                        <p class="equation">\(\sigma = \frac{F}{A}\)</p>
+                        <p class="desc">F = applied force, A = cross-sectional area</p>
+                    </div>
+                    <div class="formula-card">
+                        <h3>Hooke's Law</h3>
+                        <p class="equation">\(F = -k \times x\)</p>
+                        <p class="desc">k = spring constant, x = displacement</p>
+                    </div>
+                </div>
+                <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+                <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/calculators.js"></script>
+    <script src="js/converter.js"></script>
+    <script src="js/charts.js"></script>
+</body>
+</html>
